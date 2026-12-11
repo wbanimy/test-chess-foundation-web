@@ -1,0 +1,170 @@
+h1{
+    text-align: right;
+    color: white;
+    margin:0 15px;
+    font-size: 100px;
+}
+
+h2{
+    text-align: center;
+    font-size: 50px;
+}
+
+.hint{
+    text-align: center;
+    color:white ;
+    font-size: x-large;
+    
+}
+
+body {
+  background-image: url('./الصور/خلفية/1.png'); /* غيّر الاسم لمسار صورتك */
+  background-size: cover;      /* بتخلي الصورة تغطي المساحة كلها */
+  background-position: center; /* بتوسّط الصورة */
+  background-repeat: no-repeat;/* بتمنع تكرار الصورة */
+  background-attachment:scroll;/* اختياري: بتثبت الخلفية وقت السكرول */
+  min-height: 100vh;
+}
+
+.board-area {
+    --size: min(600px, 90vw);          /* حجم الرقعة، والقايمة بنفس الطول */
+    --info-w: min(320px, 90vw);        /* عرض القايمة وهي مفتوحة */
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    padding: 20px;
+}
+
+/* ===== الرقعة ===== */
+#board {
+    width: var(--size);
+    aspect-ratio: 1;
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));   /* أعمدة متساوية */
+    grid-template-rows: repeat(8, minmax(0, 1fr));      /* صفوف متساوية */
+    direction: ltr;
+    border: 4px solid #1f2733;
+    border-radius: 8px;
+    overflow: hidden;
+    contain: layout paint;                              /* مايتحسبش من جديد مع حركة القايمة */
+}
+
+.sq {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    font-size: calc(var(--size) * 0.085);   /* حجم الرمز لو الصورة مش لاقيها */
+    line-height: 1;
+    cursor: pointer;
+    user-select: none;
+}
+
+.sq img {
+    width: 86%;
+    height: 86%;
+    object-fit: contain;
+    pointer-events: none;                    /* الضغط يروح للمربع مش للصورة */
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.light { background: #6a7c93; }
+.dark  { background: #303b4b; }
+
+/* للرموز النصية الاحتياطية بس */
+.white { color: #f4f6f8; text-shadow: 0 2px 3px rgba(0, 0, 0, .45); }
+.black { color: #2b3039;
+         text-shadow: 1px 0 #aab3c2, -1px 0 #aab3c2, 0 1px #aab3c2, 0 -1px #aab3c2; }
+
+.sq.selected { box-shadow: inset 0 0 0 4px #f5c542; }
+
+/* ===== القايمة (مقفولة) ===== */
+#info {
+    width: 0;
+    padding: 0;
+    margin: 0;
+    border: 0 solid rgb(4, 8, 82);
+    opacity: 0;
+
+    height: var(--size);                /* نفس طول الرقعة */
+    box-sizing: border-box;
+    overflow-x: hidden;
+    overflow-y: auto;
+    border-radius: 12px;
+    contain: layout paint;
+
+    transition: width .4s, padding .4s, margin .4s, border-width .4s, opacity .4s;
+}
+
+/* ===== القايمة (مفتوحة) ===== */
+.board-area:has(.piece.active) #info {
+    width: var(--info-w);
+    padding: 16px;
+    margin-inline-end: 24px;
+    border-width: 4px;
+    opacity: 1;
+}
+
+.points{
+    font-size: 20px;
+}
+
+.name{
+    text-align:center;
+    font-size: x-large;
+}
+.move,.special{
+    text-align: right;
+    font-size: x-large;
+}
+
+/* ===== محتوى القايمة ===== */
+#info .piece {
+    display: none;
+    width: calc(var(--info-w) - 40px);   /* عرض ثابت = العرض - الحشو - الإطار */
+}
+#info .piece.active { display: block; }
+#info img { max-width: 100%; height: auto; }
+
+/* ===== الافتتاحيات ===== */
+.openings {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px;
+    padding: 20px;
+}
+
+.openings > div {
+    width: 300px;
+    text-align: center;
+    font-size: 20px;
+}
+
+.openings img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+    box-sizing: border-box;
+    border: 6px solid  black;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .3);
+}
+
+.openings ol,
+.openings ul {
+    text-align: right;
+}
+
+/* شبكة أمان لكل الصور في الصفحة */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
